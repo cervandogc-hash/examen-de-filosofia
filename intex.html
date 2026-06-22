@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Evaluación de Filosofía</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 20px;
+}
+h1, h2 {
+    text-align: center;
+}
+.question {
+    background: #ffffff;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+input[type="text"] {
+    width: 90%;
+    padding: 8px;
+    margin-top: 8px;
+}
+.feedback {
+    margin-top: 5px;
+    font-style: italic;
+}
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background: #6c8cff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+button:hover {
+    background: #4e6fe3;
+}
+#resultado {
+    font-size: 20px;
+    text-align: center;
+    margin-top: 20px;
+}
+.correct {
+    color: green;
+}
+.incorrect {
+    color: red;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Evaluación de Filosofía</h1>
+<p style="text-align:center;">Escribe tus respuestas desde el teclado según se indique.</p>
+
+<form id="quiz">
+
+<!-- 1–5 ELECCIÓN MÚLTIPLE -->
+<div class="question">1. La filosofía se caracteriza principalmente por:<br>
+A) Aceptar verdades sin cuestionarlas<br>
+B) Buscar explicaciones racionales y críticas<br>
+C) Basarse solo en la fe<br>
+<input type="text" id="q1">
+<div class="feedback" id="f1"></div>
+</div>
+
+<div class="question">2. El objeto de estudio de la filosofía es:<br>
+A) Únicamente la naturaleza<br>
+B) El ser humano y la realidad en su conjunto<br>
+C) Solo los hechos científicos<br>
+<input type="text" id="q2">
+<div class="feedback" id="f2"></div>
+</div>
+
+<div class="question">3. La ética estudia:<br>
+A) El origen del universo<br>
+B) El conocimiento verdadero<br>
+C) La conducta moral humana<br>
+<input type="text" id="q3">
+<div class="feedback" id="f3"></div>
+</div>
+
+<div class="question">4. La lógica se encarga de:<br>
+A) Analizar emociones<br>
+B) Estudiar razonamientos correctos<br>
+C) Interpretar símbolos religiosos<br>
+<input type="text" id="q4">
+<div class="feedback" id="f4"></div>
+</div>
+
+<div class="question">5. La filosofía surge como:<br>
+A) Sustitución del mito por la razón<br>
+B) Explicación mágica del mundo<br>
+C) Tradición religiosa<br>
+<input type="text" id="q5">
+<div class="feedback" id="f5"></div>
+</div>
+
+<!-- 6–10 APLICACIÓN -->
+<div class="question">6. Explica cómo la filosofía puede ayudar a resolver un conflicto moral actual.
+<input type="text" id="q6">
+<div class="feedback" id="f6"></div>
+</div>
+
+<div class="question">7. Aplica el pensamiento crítico a una noticia en redes sociales.
+<input type="text" id="q7">
+<div class="feedback" id="f7"></div>
+</div>
+
+<div class="question">8. Describe una situación cotidiana donde uses la ética.
+<input type="text" id="q8">
+<div class="feedback" id="f8"></div>
+</div>
+
+<div class="question">9. ¿Cómo usarías la lógica para tomar una decisión?
+<input type="text" id="q9">
+<div class="feedback" id="f9"></div>
+</div>
+
+<div class="question">10. ¿Por qué es importante cuestionar la realidad?
+<input type="text" id="q10">
+<div class="feedback" id="f10"></div>
+</div>
+
+<!-- 11–15 COMPLETAR -->
+<div class="question">11. La filosofía busca comprender la __________ del ser humano.
+<input type="text" id="q11">
+<div class="feedback" id="f11"></div>
+</div>
+
+<div class="question">12. El estudio del bien y el mal pertenece a la __________.
+<input type="text" id="q12">
+<div class="feedback" id="f12"></div>
+</div>
+
+<div class="question">13. La capacidad de cuestionar se relaciona con la __________.
+<input type="text" id="q13">
+<div class="feedback" id="f13"></div>
+</div>
+
+<div class="question">14. La lógica ayuda a evitar __________ en los razonamientos.
+<input type="text" id="q14">
+<div class="feedback" id="f14"></div>
+</div>
+
+<div class="question">15. La filosofía fomenta el pensamiento __________.
+<input type="text" id="q15">
+<div class="feedback" id="f15"></div>
+</div>
+
+<!-- 16–20 V/F -->
+<div class="question">16. La filosofía solo es útil en la escuela (V/F).
+<input type="text" id="q16">
+<div class="feedback" id="f16"></div>
+</div>
+
+<div class="question">17. Pensar críticamente implica cuestionar lo aceptado (V/F).
+<input type="text" id="q17">
+<div class="feedback" id="f17"></div>
+</div>
+
+<div class="question">18. La ética no se relaciona con la vida diaria (V/F).
+<input type="text" id="q18">
+<div class="feedback" id="f18"></div>
+</div>
+
+<div class="question">19. La filosofía promueve la reflexión personal (V/F).
+<input type="text" id="q19">
+<div class="feedback" id="f19"></div>
+</div>
+
+<div class="question">20. Todas las preguntas filosóficas tienen una sola respuesta (V/F).
+<input type="text" id="q20">
+<div class="feedback" id="f20"></div>
+</div>
+
+<button type="button" onclick="calcular()">Enviar evaluación</button>
+</form>
+
+<div id="resultado"></div>
+
+<script>
+const respuestas = {
+    q1: "B", q2: "B", q3: "C", q4: "B", q5: "A",
+    q11: "realidad", q12: "ética", q13: "razón",
+    q14: "errores", q15: "crítico",
+    q16: "F", q17: "V", q18: "F", q19: "V", q20: "F"
+};
+
+function calcular() {
+    let puntos = 0;
+    for (let i = 1; i <= 20; i++) {
+        let r = document.getElementById("q"+i).value.trim().toUpperCase();
+        let f = document.getElementById("f"+i);
+
+        if (respuestas["q"+i]) {
+            if (r === respuestas["q"+i].toUpperCase()) {
+                puntos += 0.5;
+                f.textContent = "Respuesta coherente.";
+                f.className = "feedback correct";
+            } else {
+                f.textContent = "Revisa el concepto y reflexiona mejor.";
+                f.className = "feedback incorrect";
+            }
+        } else {
+            if (r.length > 3) {
+                puntos += 0.5;
+                f.textContent = "Buena aplicación del pensamiento filosófico.";
+                f.className = "feedback correct";
+            } else {
+                f.textContent = "Respuesta muy breve o incompleta.";
+                f.className = "feedback incorrect";
+            }
+        }
+    }
+    document.getElementById("resultado").innerHTML =
+        "Promedio final: <strong>" + puntos.toFixed(1) + " / 10</strong>";
+}
+</script>
+
+</body>
+</html>
